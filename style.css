@@ -1,35 +1,63 @@
+
+/* Raleway Font */
 @font-face {
     font-family: 'Raleway';
     src: url('Raleway-VariableFont_wght.ttf') format('truetype');
     font-weight: 100 900;
     font-style: normal;
 }
+
+/* Color Variables*/
 :root {
+    --primary-bg: #1a1518;
+    --primary-text: #e8dcd0;
+    --secondary-bg: #3a2e3b;
+    --secondary: #5b87a8;
+    --highlights: #8fa395;
+    --standard-gap: 40px;
+}
+
+/* LIGHT MODE toggle */
+body.dark-mode {
     --primary-bg: #D6EEFF;
     --secondary-bg: #37505C;
     --primary-text: #360A14;
     --secondary: #A5243D;
     --highlights: #B48291;
-    --standard-gap: 40px;
 }
-body{
-    font-family: 'Raleway',Verdana, sans-serif;
+body.dark-mode nav ul li a {
+    color: var(--primary-bg);
+}
+
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Raleway', Verdana, sans-serif;
     background: var(--primary-bg);
     color: var(--primary-text);
     border-top: 20px solid var(--secondary-bg);
     margin: 0;
 }
-header{
+
+header {
     text-align: center;
 }
-nav{
+
+main {
+    margin: 0 var(--standard-gap);
+}
+
+/* Navigation */
+nav {
     background: var(--primary-text);
     border-radius: 30px;
     margin-top: 1rem;
     padding: 0.5rem;
-
-
 }
+
 nav ul {
     list-style-type: none;
     margin: 0;
@@ -39,68 +67,56 @@ nav ul {
     flex-wrap: wrap;
 }
 
-
 nav ul li a {
-    color: var(--primary-bg); 
+    color: var(--primary-bg);
     padding: 1rem 2rem;
-    display: inline-block;  
+    display: inline-block;
 }
+
 nav ul li a:hover {
-    background: var(--secondary);  
-    color:#F0F4F8;
-}
-#projects article {
-    background: var(--secondary-bg);
-    color:#F0F4F8;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-radius: 10px;
-}
-#projects article h3 {
+    background: var(--secondary);
     color: #F0F4F8;
 }
-main {
-    margin: 0 var(--standard-gap);
-}
-h1{
-    font-size: 4em;
+
+/* Headings and Text */
+h1 {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
     text-align: center;
     line-height: 1.1;
     letter-spacing: -2px;
 }
-h2{
-    font-size: 3em;
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: normal;
     border-bottom: 1px solid var(--secondary-bg);
     margin-bottom: 1em;
     padding-bottom: 0.3em;
-
 }
+
 h3 {
     font-size: 1.8em;
     margin-bottom: 0.5em;
     color: var(--primary-text);
-
 }
+
+
 p {
     font-size: 1.4em;
     line-height: 1.4;
     max-width: 65ch;
 }
+
+/* Logo */
 #logo img {
     width: 200px;
+    max-width: 100%;
+    cursor: pointer; 
 }
 
 #logo img:hover {
     transform: scale(1.1);
 }
-
-#projects {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1em;
-}
-
 /*<I need a Seamless and detailed responsive design breakpoints that requires more than three @media queries. do I currently meet that requirement with what I have right now? @media (min-width: 600px) {    #projects {        grid-template-columns: repeat(2, 1fr);    }    #projects h2 {        grid-column: span 2;    }}@media (min-width: 1000px) {    #projects {        grid-template-columns: repeat(3, 1fr);    }    #projects h2 {        grid-column: span 3;    }    #projects article h3 {        font-size: 2em;    }}
 footer {
     text-align: center;    font-size: 0.8em;    padding: 1rem 0;}@media (min-width: 1400px) {    main {        max-width: 1200px;        margin: 0 auto;    }}
@@ -210,70 +226,154 @@ Seamless and detailed responsiveness: ⚠️ Partially. The grid adapts, but typ
 
 I'd rate the current responsiveness around 7/10. Adding 2 to 4 more well-placed breakpoints and using clamp() for font sizes and spacing would push it into the advanced/exceptional category.*/
 
-/*phones*/
-@media (min-width: 600px) {
-    #projects {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    #projects h2 {
-        grid-column: span 2;
-    }
-}
-/*tablet*/
-@media (min-width: 800px) {
-    #projects {
-        grid-template-columns: repeat(3, 1fr);
-    }
-    #projects h2 {
-        grid-column: span 3;
-    }
-}
-/*laptop*/
-@media (min-width: 1000px) {
-    #projects {
-        grid-template-columns: repeat(4, 1fr);
-    }
-    #projects h2 {
-        grid-column: span 4;
-    }
-    #projects article h3 {
-        font-size: 2em;
-    }
-}
-/*Desktops*/
-@media (min-width: 1400px) {
-    main {
-        max-width: 1200px;
-        margin: 0 auto;
-    }
+/* Prompt #2 When it gets to 3 boxes of my breakpoint, only 2 of them show and I have to scroll horizontally to see the third one.
+AI response
+Copilot reviewed my CSS grid layout and identified sizing issues that caused the third box to extend beyond the visible screen. It suggested adjustments to the grid columns and item sizing to make all three boxes fit within the available width.
+How I used the response
+I applied the suggested CSS changes and tested the layout at different screen widths to make sure the grid displayed correctly without horizontal scrolling.
+
+/* Projects Grid */
+#projects, #art-progression {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
 }
 
+#projects article, #art-progression article {
+    background: var(--secondary-bg);
+    color: #F0F4F8;
+    padding: 1rem;
+    border-radius: 10px;
+    min-width: 0;
+    
+}
+#projects article img, #art-progression article img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+#projects article h3, #art-progression article h3 {
+    color: #F0F4F8;
+}
+
+/* Footer */
 footer {
-
     text-align: center;
     font-size: 0.8em;
     padding: 1rem 0;
 }
 
+/* Contact Links */
 #contact a {
     color: var(--primary-text);
 }
+
 #contact a:hover {
     color: var(--secondary);
 }
-body.dark-mode {
-    --primary-bg: #1a1518;
-    --primary-text: #e8dcd0;
-    --secondary-bg: #3a2e3b;
-    --secondary: #5b87a8;
-    --highlights: #8fa395;
+
+/* Small Phones */
+@media (min-width: 480px) {
+    main {
+        margin: 0 25px;
+    }
+
+    nav ul li a {
+        padding: 1rem 1.5rem;
+    }
 }
 
-body.dark-mode nav ul li a {
-    color: var(--primary-bg);
+/* Small Tablets */
+@media (min-width: 600px) {
+    #projects, #art-progression {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    #projects h2, #art-progression h2 {
+        grid-column: span 2;
+    }
 }
 
-body.dark-mode nav ul li a:hover {
-    background: var(--primary-text);
-    color: var(--primary-bg);
+/* Tablets */
+@media (min-width: 800px) {
+    main {
+        margin: 0 35px;
+    }
+
+    #projects, #art-progression {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    #projects h2, #art-progression h2 {
+        grid-column: span 3;
+    }
+
+    nav ul li a {
+        padding: 1rem 2rem;
+    }
+}
+
+/* Laptops */
+@media (min-width: 1100px) {
+    main {
+        margin: 0 40px;
+    }
+
+    #projects, #art-progression {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+    #projects article h3 , #art-progression article h3 {
+        font-size: 2em;
+    }
+}
+
+/* Desktops */
+@media (min-width: 1400px) {
+    main {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    #projects, #art-progression {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    #projects h2, #art-progression h2 {
+        grid-column: span 4;
+    }
+}
+
+/* Ultra-Wide Screens */
+@media (min-width: 1800px) {
+    main {
+        max-width: 1500px;
+    }
+
+    #projects, #art-progression {
+        gap: 2.5rem;
+    }
+}
+#art-progression > p {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+#art-progression > div {
+    grid-column: 1 / -1;
+}
+#art-progression a,#projects a {
+    color: #F0F4F8;
+    font-weight: bold;
+    text-decoration: underline;
+}
+/* Project Role Sub-heading */
+.project-role {
+    font-size: 1.2rem;    
+    font-weight: bold;     
+    color: var(--highlights); 
+    margin-top: -10px;     
 }
