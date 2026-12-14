@@ -7,8 +7,8 @@ function displaylight() {
     
     // 3. Swap the image based on the mode
     if (document.body.classList.contains("dark-mode")) {
-        logoImg.src = "AltLogo.png"; 
+        logoImg.src = "AltLogo.webp"; 
     } else {
-        logoImg.src = "Logo.png"; 
+        logoImg.src = "Logo.webp"; 
     }
 }
